@@ -117,6 +117,12 @@ export default function Sessions() {
       {/* Session table */}
       {!error && sessions.length > 0 && (
         <>
+
+          <p className="mb-2 text-sm text-red-500">
+            Click on any session ID in the table to view the detailed user journey, including event timestamps and click coordinates.
+          </p>
+
+
           <SessionTable
             sessions={sessions}
             selectedId={selectedId}
