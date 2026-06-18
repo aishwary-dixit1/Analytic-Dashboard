@@ -1,0 +1,30 @@
+{
+  "name": "causalfunnel-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack user analytics — session tracking, event ingestion, and heatmap dashboard",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "tracker"
+  ],
+  "scripts": {
+    "dev": "concurrently --names \"API,WEB,DEMO\" --prefix-colors \"cyan,magenta,yellow\" \"npm run dev --workspace=backend\" \"npm run dev --workspace=frontend\" \"npm run dev --workspace=tracker\"",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:tracker": "npm run dev --workspace=tracker",
+    "build": "npm run build --workspace=frontend",
+    "lint": "npm run lint --workspace=frontend && npm run lint --workspace=backend",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.1",
+    "autoprefixer": "^10.5.0",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.5.15",
+    "tailwindcss": "^4.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

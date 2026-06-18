@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopHeaven — Demo Store</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --bg: #f9f9f7;
+        --surface: #ffffff;
+        --border: #e8e8e4;
+        --text: #1a1a18;
+        --muted: #6b6b65;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --radius: 10px;
+        --font: 'Segoe UI', system-ui, sans-serif;
+      }
+
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      /* Header */
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+      .logo span { color: var(--accent); }
+      nav { display: flex; gap: 24px; }
+      nav a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.15s;
+      }
+      nav a:hover { color: var(--text); }
+
+      /* Hero */
+      .hero {
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        color: #fff;
+        text-align: center;
+        padding: 72px 24px;
+      }
+      .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 12px; }
+      .hero p { opacity: 0.85; font-size: 1.1rem; margin-bottom: 28px; }
+      .hero-btn {
+        display: inline-block;
+        background: #fff;
+        color: var(--accent);
+        font-weight: 700;
+        padding: 14px 32px;
+        border-radius: var(--radius);
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+      /* Products */
+      .section { max-width: 1100px; margin: 0 auto; padding: 56px 24px; }
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 28px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-title::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+        transition: box-shadow 0.15s, transform 0.15s;
+      }
+      .card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+      .card-img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        background: #f3f4f6;
+      }
+      .card-body { padding: 16px; }
+      .card-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+      .card-price { color: var(--accent); font-weight: 700; font-size: 1rem; }
+      .card-muted { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+      .card-actions { padding: 0 16px 16px; display: flex; gap: 8px; }
+      .btn-primary {
+        flex: 1;
+        padding: 9px;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-ghost {
+        padding: 9px 12px;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: border-color 0.15s;
+      }
+      .btn-ghost:hover { border-color: var(--text); }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 32px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .tracker-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 4px 12px;
+        background: #dcfce7;
+        color: #16a34a;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .dot { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; animation: pulse 1.5s infinite; }
+      @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <div class="logo">Shop<span>haven</span></div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Deals</a>
+        <a href="#">About</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Summer Sale is Live 🎉</h1>
+      <p>Up to 50% off on top-rated products. Limited time only.</p>
+      <button class="hero-btn">Shop the Sale</button>
+    </section>
+
+    <div class="section">
+      <div class="section-title">Featured Products</div>
+      <div class="products">
+
+        <div class="card">
+          <div class="card-img">📱</div>
+          <div class="card-body">
+            <div class="card-name">Pro Wireless Earbuds</div>
+            <div class="card-price">₹2,499</div>
+            <div class="card-muted">4.8 ★ · 1.2k reviews</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary">Add to Cart</button>
+            <button class="btn-ghost">♡</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">⌚</div>
+          <div class="card-body">
+            <div class="card-name">Smart Watch Series 5</div>
+            <div class="card-price">₹8,999</div>
+            <div class="card-muted">4.6 ★ · 874 reviews</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary">Add to Cart</button>
+            <button class="btn-ghost">♡</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">💻</div>
+          <div class="card-body">
+            <div class="card-name">Laptop Stand Pro</div>
+            <div class="card-price">₹1,199</div>
+            <div class="card-muted">4.9 ★ · 2.3k reviews</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary">Add to Cart</button>
+            <button class="btn-ghost">♡</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">🎮</div>
+          <div class="card-body">
+            <div class="card-name">Mechanical Keyboard</div>
+            <div class="card-price">₹4,799</div>
+            <div class="card-muted">4.7 ★ · 651 reviews</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary">Add to Cart</button>
+            <button class="btn-ghost">♡</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">🖱️</div>
+          <div class="card-body">
+            <div class="card-name">Ergonomic Mouse</div>
+            <div class="card-price">₹1,599</div>
+            <div class="card-muted">4.5 ★ · 320 reviews</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary">Add to Cart</button>
+            <button class="btn-ghost">♡</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">🔋</div>
+          <div class="card-body">
+            <div class="card-name">20,000mAh Power Bank</div>
+            <div class="card-price">₹1,299</div>
+            <div class="card-muted">4.8 ★ · 987 reviews</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary">Add to Cart</button>
+            <button class="btn-ghost">♡</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2024 ShopHeaven — Demo page for CausalFunnel Analytics</div>
+      <div class="tracker-badge">
+        <span class="dot"></span>
+        CausalFunnel tracker active
+      </div>
+    </footer>
+
+    <script src="./tracker.js" data-api="http://localhost:5000/api/events"></script>
+  </body>
+</html>

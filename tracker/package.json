@@ -1,0 +1,9 @@
+{
+  "name": "@causalfunnel/tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser tracking script — drop-in snippet for event collection",
+  "scripts": {
+    "dev": "vite --port 5500 --open /demo.html"
+  }
+}

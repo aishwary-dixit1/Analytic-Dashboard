@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* 1. Define all your custom tokens here instead of a config file */
+@theme {
+  --color-bg: #f8f8f6;
+  --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+  --animate-slide-in: slideIn 0.2s ease-out forwards;
+}
+
+/* 2. Standard CSS keyframes for your animation */
+@keyframes slideIn {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. Base global styles */
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    @apply text-gray-900 font-sans antialiased;
+  }
+}
+
+/* 4. Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
